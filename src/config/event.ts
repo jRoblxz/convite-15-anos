@@ -12,5 +12,5 @@ export const event: EventInfo = {
     lng: -51.3535566,
     mapsUrl: "https://maps.app.goo.gl/hnxxyV1tMQ6yumvz8",
   },
-  sizes: { top: "M", bottom: "40", shoe: "36" },
+  sizes: { top: "P", bottom: "38", shoe: "36" },
 };

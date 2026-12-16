@@ -18,6 +18,8 @@ function icsLink() {
 
 export default function RsvpForm() {
   const [name, setName] = useState("");
+  const [family, setFamily] = useState(false);
+  const [members, setMembers] = useState([""]);
   const [done, setDone] = useState<string | null>(() => localStorage.getItem(KEY));
   const [status, setStatus] = useState<"idle" | "loading" | "error" | "empty">("idle");
   const [x, setX] = useState(0);
@@ -25,7 +27,8 @@ export default function RsvpForm() {
   const track = useRef<HTMLDivElement>(null);
   const startX = useRef<number | null>(null);
   const d = new Date(event.dateISO);
-  const guest = done ?? name.trim();
+  const extra = family ? members.filter((m) => m.trim().length > 1).length : 0;
+  const guest = done ?? (name.trim() + (name.trim() && extra ? ` + ${extra}` : ""));
 
   const max = () => (track.current?.clientWidth ?? 300) - THUMB - 8;
 
@@ -33,7 +36,7 @@ export default function RsvpForm() {
     if (name.trim().length < 2) { setStatus("empty"); return setX(0); }
     setStatus("loading");
     try {
-      await saveRsvp({ name });
+      await saveRsvp({ name, members: family ? members : [] });
       localStorage.setItem(KEY, name.trim());
       burst(window.innerWidth / 2, window.innerHeight / 2, 80);
       setDone(name.trim());
@@ -80,6 +83,26 @@ export default function RsvpForm() {
           <p>Confirme até {event.rsvpDeadline}. Escreva seu nome e veja o ingresso se preencher.</p>
           <label htmlFor="nome">Seu nome</label>
           <input id="nome" className="field" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
+          <label className="check">
+            <input type="checkbox" checked={family} onChange={(e) => setFamily(e.target.checked)} /> Família? Vou com mais pessoas
+          </label>
+          {family && (
+            <div className="members">
+              {members.map((m, i) => (
+                <input
+                  key={i}
+                  className="field"
+                  aria-label={`Nome do integrante ${i + 1}`}
+                  placeholder={`Integrante ${i + 1}`}
+                  value={m}
+                  maxLength={80}
+                  autoFocus={i > 0 && i === members.length - 1}
+                  onChange={(e) => setMembers(members.map((x, j) => (j === i ? e.target.value : x)))}
+                />
+              ))}
+              <button type="button" className="btn ghost" aria-label="Adicionar integrante" onClick={() => setMembers([...members, ""])}>+ Adicionar</button>
+            </div>
+          )}
           <div className="slide" ref={track}>
             <span className="fill" style={{ width: x + THUMB + 4 }} />
             <span className="slabel" style={{ opacity: 1 - x / max() }}>

@@ -5,4 +5,4 @@ export interface EventInfo {
   location: { name: string; address: string; lat: number; lng: number; mapsUrl: string };
   sizes: { top: string; bottom: string; shoe: string };
 }
-export interface RsvpPayload { name: string }
+export interface RsvpPayload { name: string; members?: string[] }

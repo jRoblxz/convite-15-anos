@@ -80,9 +80,9 @@ export default function RsvpForm() {
         </>
       ) : (
         <>
-          <p>Confirme até {event.rsvpDeadline}. Escreva seu nome e veja o ingresso se preencher.</p>
-          <label htmlFor="nome">Seu nome</label>
-          <input id="nome" className="field" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
+          <p>Confirme até {event.rsvpDeadline}. Escreva seu nome e sobrenome e veja o ingresso se preencher.</p>
+          <label htmlFor="nome">Seu nome e sobrenome</label>
+          <input id="nome" className="field" placeholder="Ex.: Maria Silva" autoComplete="name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
           <label className="check">
             <input type="checkbox" checked={family} onChange={(e) => setFamily(e.target.checked)} /> Família? Vou com mais pessoas
           </label>
@@ -92,8 +92,8 @@ export default function RsvpForm() {
                 <input
                   key={i}
                   className="field"
-                  aria-label={`Nome do integrante ${i + 1}`}
-                  placeholder={`Integrante ${i + 1}`}
+                  aria-label={`Nome e sobrenome do integrante ${i + 1}`}
+                  placeholder={`Nome e sobrenome do integrante ${i + 1}`}
                   value={m}
                   maxLength={80}
                   autoFocus={i > 0 && i === members.length - 1}
@@ -120,7 +120,7 @@ export default function RsvpForm() {
             />
           </div>
           <p role="alert" className="err">
-            {status === "empty" && "Escreva seu nome para confirmar."}
+            {status === "empty" && "Escreva seu nome e sobrenome para confirmar."}
             {status === "error" && "Não conseguimos salvar sua confirmação. Confira a internet e arraste de novo."}
           </p>
         </>

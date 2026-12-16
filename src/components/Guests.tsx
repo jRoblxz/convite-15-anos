@@ -3,15 +3,24 @@ import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signO
 import type { User } from "firebase/auth";
 import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
 import { app, db } from "../lib/firebase";
+import { event } from "../config/event";
 
 const auth = getAuth(app);
 type Guest = { id: string; name: string; at?: Date };
+
+// Texto pronto para colar no WhatsApp/notas: nomes únicos em ordem alfabética.
+export function report(list: Guest[]) {
+  const names = [...new Map(list.map((g) => [g.name.trim().toLowerCase(), g.name.trim()])).values()]
+    .sort((a, b) => a.localeCompare(b, "pt-BR"));
+  return [`Confirmados · 15 anos de ${event.celebrantName}`, `Total: ${names.length}`, "", ...names.map((n, i) => `${i + 1}. ${n}`)].join("\n");
+}
 
 // Página da aniversariante: abra o site com ?lista no final do endereço.
 export default function Guests() {
   const [user, setUser] = useState<User | null | undefined>(undefined);
   const [list, setList] = useState<Guest[] | null>(null);
   const [err, setErr] = useState("");
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => onAuthStateChanged(auth, setUser), []);
   useEffect(() => {
@@ -24,6 +33,9 @@ export default function Guests() {
     );
   }, [user]);
 
+  const copy = () => navigator.clipboard.writeText(report(list ?? []))
+    .then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); })
+    .catch(() => setErr("Não foi possível copiar. Selecione a lista e copie manualmente."));
   const login = () => signInWithPopup(auth, new GoogleAuthProvider()).catch((e) => setErr(`Não foi possível entrar (${e.code ?? e.message}).`));
 
   return (
@@ -43,6 +55,7 @@ export default function Guests() {
                 </li>
               ))}
             </ol>
+            {!!list?.length && <button className="btn" onClick={copy}>{copied ? "Copiado!" : "Copiar lista"}</button>}
             <button className="btn ghost" onClick={() => { setList(null); signOut(auth); }}>Sair</button>
           </>
         )}

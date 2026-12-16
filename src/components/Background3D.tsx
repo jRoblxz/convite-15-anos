@@ -4,6 +4,11 @@ import { Environment, Float, Lightformer, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 
 const H = 7.3; // altura visível (unidades) a z=0
+// Celular e internet fraca: menos objetos e resolução menor; 2G/economia de dados: sem 3D.
+const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+const slow = !!conn?.saveData || /2g/.test(conn?.effectiveType ?? "");
+const mobile = window.matchMedia("(max-width: 768px)").matches;
+const COUNT = mobile ? 12 : 28;
 
 // 1. Liste aqui os caminhos de todos os arquivos .glb que você colocou na pasta public/models
 const glbFiles = [
@@ -18,7 +23,14 @@ const glbFiles = [
 function Model({ url }: { url: string }) {
   const { scene } = useGLTF(url);
   // Precisamos clonar a cena para poder repetir o mesmo modelo várias vezes na tela
-  const clonedScene = useMemo(() => scene.clone(), [scene]);
+  const clonedScene = useMemo(() => {
+    // O tênis comprimido aponta a textura de sombra (aoMap) para o canal de UV 4, que o three.js não tem (só 0-3).
+    scene.traverse((o) => {
+      const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+      if (m?.aoMap && m.aoMap.channel > 3) m.aoMap.channel = 0;
+    });
+    return scene.clone();
+  }, [scene]);
   return <primitive object={clonedScene} />;
 }
 
@@ -55,7 +67,7 @@ function Spin({ it }: { it: Item }) {
 function Items() {
   const items = useMemo<Item[]>(
     () =>
-      Array.from({ length: 28 }, (_, i) => {
+      Array.from({ length: COUNT }, (_, i) => {
         const r = (n: number) => {
           const s = Math.sin(i * 97.1 + n * 13.7) * 10000;
           return s - Math.floor(s);
@@ -63,7 +75,7 @@ function Items() {
         return {
           url: glbFiles[i % glbFiles.length], // Puxa os modelos da sua lista rotativamente
           x: (i % 2 ? 1 : -1) * (1.1 + r(1) * 1.4),
-          y: -i * 1.5 - r(2),
+          y: -i * 1.5 * (28 / COUNT) - r(2), // espalha pelo mesmo comprimento de página
           z: -2.5 + r(3) * 5,
           s: 0.45 + r(4) * 0.35, // Se seus modelos ficarem muito grandes ou pequenos, altere a escala base (0.45) aqui
           rs: 0.2 + r(5) * 0.4,
@@ -93,12 +105,12 @@ function Rig() {
 }
 
 export default function Background3D() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
+  if (slow || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
 
   return (
     <Canvas
       camera={{ position: [0, 0, 10], fov: 40 }}
-      dpr={[1, 1.5]}
+      dpr={mobile ? 1 : [1, 1.5]}
       style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}
     >
       <ambientLight intensity={0.7} />
@@ -116,4 +128,4 @@ export default function Background3D() {
 }
 
 // Opcional: Para evitar carregamento lento quando abrir o site, você pode pré-carregar os modelos
-glbFiles.forEach((url) => useGLTF.preload(url));
+if (!slow) glbFiles.forEach((url) => useGLTF.preload(url));

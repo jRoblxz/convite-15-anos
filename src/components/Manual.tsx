@@ -23,7 +23,7 @@ export default function Manual() {
   const rules: [keyof typeof I, string, string][] = [
     ["azul", "Vá com o que quiser, só evite azul...", "O azul, em qualquer tom, é a cor da decoração."],
     ["data", `Confirme até ${event.rsvpDeadline}`, "É rapidinho: só seu nome e sobrenome."],
-    ["hora", "Seja pontual", `A festa começa às ${time}. Chegue um pouquinho antes.`],
+    ["hora", "Seja pontual", `A festa começa às ${time}. Chegue no horário.`],
     ["agua", "Leve roupa de banho", "Vai ter piscina!"],
     ["musica", "Vai ter DJ", "Prepare-se para dançar a noite toda!"],
     ["foto", "Tire bastante fotos", "Cada momento merece ser guardado."],

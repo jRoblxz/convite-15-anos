@@ -24,7 +24,7 @@ export default function Guests() {
     );
   }, [user]);
 
-  const login = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(() => setErr("Não foi possível entrar. Tente de novo."));
+  const login = () => signInWithPopup(auth, new GoogleAuthProvider()).catch((e) => setErr(`Não foi possível entrar (${e.code ?? e.message}).`));
 
   return (
     <main>

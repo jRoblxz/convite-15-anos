@@ -1,12 +1,15 @@
-rules_version = '3';
+rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /rsvps/{id} {
-      // Só a dona da festa (login Google) lê a lista. Troque EMAIL_DA_DONA pelo e-mail dela.
-      allow read: if request.auth != null
+    // Quem pode ver e excluir confirmações (login Google).
+    function isAdmin() {
+      return request.auth != null
         && request.auth.token.email_verified == true
         && request.auth.token.email in ['mariavitoriacosta3456@gmail.com', 'joaoroblez76@gmail.com'];
-      allow update, delete: if false;
+    }
+    match /rsvps/{id} {
+      allow read, delete: if isAdmin();
+      allow update: if false;
       allow create: if request.resource.data.keys().hasOnly(['name', 'createdAt'])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 1
@@ -14,4 +17,4 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
     }
   }
-} 
+}

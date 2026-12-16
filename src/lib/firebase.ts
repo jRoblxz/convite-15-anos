@@ -9,6 +9,8 @@ const firebaseConfig = {
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
+// Vite embeds VITE_* at build time: missing on the host (e.g. Vercel) means the RSVP can never save.
+if (!firebaseConfig.projectId) console.error("Firebase sem configuração: defina as variáveis VITE_FIREBASE_* no Vercel e faça redeploy.");
 
-const app = initializeApp(firebaseConfig);
+export const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);

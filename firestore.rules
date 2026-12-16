@@ -2,7 +2,11 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /rsvps/{id} {
-      allow read, update, delete: if false;
+      // Só a dona da festa (login Google) lê a lista. Troque pelo e-mail dela.
+      allow read: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['EMAIL_DA_DONA@gmail.com'];
+      allow update, delete: if false;
       allow create: if request.resource.data.keys().hasOnly(['name', 'createdAt'])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 1

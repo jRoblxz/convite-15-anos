@@ -21,3 +21,18 @@ React + TypeScript (Vite) + Firebase Firestore.
 - Dados do evento (nome, data, local): `src/config/event.ts`
 - Seções da página: `src/components/`
 - Acesso ao Firebase: `src/lib/firebase.ts` e `src/services/rsvp.ts`
+
+## Vercel
+
+O `.env.local` não vai para o GitHub, então o Vercel não tem as chaves do Firebase.
+Em **Vercel > projeto > Settings > Environment Variables**, crie as 6 variáveis `VITE_FIREBASE_*`
+(mesmos valores do `.env.local`) e faça **Redeploy**. Sem isso o "Confirmar presença" não salva.
+
+## Lista de confirmados (para a aniversariante)
+
+Abra o site com `?lista` no final (ex.: `https://seu-site.vercel.app/?lista`) e entre com o Google.
+
+Uma vez só, no console do Firebase:
+1. **Authentication > Sign-in method**: ative o **Google**.
+2. **Authentication > Settings > Authorized domains**: adicione o domínio do Vercel.
+3. Em `firestore.rules`, troque `EMAIL_DA_DONA@gmail.com` pelo e-mail Google dela e publique as regras.

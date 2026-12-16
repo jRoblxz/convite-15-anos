@@ -6,6 +6,8 @@ const I = {
   azul: <><circle cx="12" cy="12" r="9" /><path d="M6 6l12 12" /></>,
   data: <><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></>,
   hora: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  agua: <><path d="M12 2C12 2 7 8 7 12a5 5 0 0 0 10 0c0-4-5-10-5-10z" /><circle cx="12" cy="13" r="1" /></>,
+  musica: <><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" /></>,
   foto: <><rect x="3" y="7" width="18" height="13" rx="2" /><circle cx="12" cy="13.5" r="3.5" /><path d="M8 7l1.5-3h5L16 7" /></>,
 };
 const colors = [
@@ -22,6 +24,8 @@ export default function Manual() {
     ["azul", "Vá com o que quiser, só evite azul...", "O azul, em qualquer tom, é a cor da decoração."],
     ["data", `Confirme até ${event.rsvpDeadline}`, "É rapidinho: só o seu nome."],
     ["hora", "Seja pontual", `A festa começa às ${time}. Chegue um pouquinho antes.`],
+    ["agua", "Leve roupa de banho", "Vai ter piscina!"],
+    ["musica", "Vai ter DJ", "Prepare-se para dançar a noite toda!"],
     ["foto", "Tire bastante fotos", "Cada momento merece ser guardado."],
   ];
   return (

@@ -84,10 +84,11 @@ export default function RsvpForm() {
           <label htmlFor="nome">Seu nome e sobrenome</label>
           <input id="nome" className="field" placeholder="Ex.: Maria Silva" autoComplete="name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
           <label className="check">
-            <input type="checkbox" checked={family} onChange={(e) => setFamily(e.target.checked)} /> Família? Vou com mais pessoas
+            <input type="checkbox" checked={family} onChange={(e) => setFamily(e.target.checked)} /> Família? Vou com pessoas da minha família
           </label>
           {family && (
             <div className="members">
+              <p className="note">💙 Convidado não convida! Adicione só pessoas da sua família que já foram avisadas sobre a festa.</p>
               {members.map((m, i) => (
                 <input
                   key={i}

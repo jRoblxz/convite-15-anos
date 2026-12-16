@@ -4,7 +4,7 @@ import type { EventInfo } from "../types";
 export const event: EventInfo = {
   celebrantName: "Vih Costa",
   dateISO: "2027-01-16T12:30:00-03:00",
-  rsvpDeadline: "30/11/2026",
+  rsvpDeadline: "05/01/2027",
   location: {
     name: "Recanto caixa d água",
     address: "",
